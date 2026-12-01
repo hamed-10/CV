@@ -1,197 +1,371 @@
-// Animation au défilement avec effets variés
-document.addEventListener('DOMContentLoaded', function() {
-    // Configuration des animations
-    const animationConfig = {
-        fadeIn: {
-            elements: document.querySelectorAll('.animate-fade-in'),
-            options: { threshold: 0.1 },
-            callback: (element) => {
-                element.style.opacity = 0;
-                element.style.transition = 'opacity 0.8s ease, transform 0.8s ease';
-                setTimeout(() => {
-                    element.style.opacity = 1;
-                }, 100);
-            }
-        },
-        slideLeft: {
-            elements: document.querySelectorAll('.animate-slide-left'),
-            options: { threshold: 0.1 },
-            callback: (element) => {
-                element.style.transform = 'translateX(-50px)';
-                element.style.opacity = 0;
-                element.style.transition = 'opacity 0.8s ease, transform 0.8s ease';
-                setTimeout(() => {
-                    element.style.transform = 'translateX(0)';
-                    element.style.opacity = 1;
-                }, 100);
-            }
-        },
-        slideRight: {
-            elements: document.querySelectorAll('.animate-slide-right'),
-            options: { threshold: 0.1 },
-            callback: (element) => {
-                element.style.transform = 'translateX(50px)';
-                element.style.opacity = 0;
-                element.style.transition = 'opacity 0.8s ease, transform 0.8s ease';
-                setTimeout(() => {
-                    element.style.transform = 'translateX(0)';
-                    element.style.opacity = 1;
-                }, 100);
-            }
-        }
-    };
+const projects = [
+  [
+    "NeuroVerse AI",
+    "development automation",
+    "fa-brain",
+    "Projet IA & santé",
+    "Plateforme de suivi neuropédiatrique adaptée au contexte africain.",
+    "Node.js,PostgreSQL,Mistral AI",
+  ],
 
-    // Initialisation de l'Intersection Observer
-    const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                const element = entry.target;
-                
-                // Détermine le type d'animation à appliquer
-                if (element.classList.contains('animate-fade-in')) {
-                    animationConfig.fadeIn.callback(element);
-                } else if (element.classList.contains('animate-slide-left')) {
-                    animationConfig.slideLeft.callback(element);
-                } else if (element.classList.contains('animate-slide-right')) {
-                    animationConfig.slideRight.callback(element);
-                }
-                
-                observer.unobserve(element);
-            }
-        });
-    }, { threshold: 0.1 });
+  [
+    "ImmoScraper CI",
+    "development data",
+    "fa-building",
+    "Collecte de données",
+    "Collecte automatisée d’annonces immobilières du marché ivoirien.",
+    "FastAPI,MongoDB,React,Scraping",
+  ],
 
-    // Observe tous les éléments animés
-    Object.values(animationConfig).forEach(config => {
-        config.elements.forEach(el => observer.observe(el));
+  [
+    "Universitas",
+    "development data",
+    "fa-graduation-cap",
+    "Data & éducation",
+    "Plateforme universitaire avec traitement de données volumineuses.",
+    "Scala,Akka HTTP,PostgreSQL,Apache Spark",
+  ],
+  [
+    "GareConnect",
+    "development",
+    "fa-bus",
+    "Mobilité intelligente",
+    "Réservation de billets et anticipation de la congestion grâce à l’IA.",
+    "Angular,Spring Boot,Gemini API,Supabase",
+  ],
+  [
+    "CODIX",
+    "automation",
+    "fa-robot",
+    "Agent autonome",
+    "Agent IA connecté à une mémoire externe et supervisé en continu.",
+    "OpenClaw,Mistral AI,Make.com,n8n",
+  ],
+  [
+    "Market AI",
+    "automation",
+    "fa-chart-line",
+    "Marketing augmenté",
+    "Base de connaissances RAG et assistant marketing automatisé.",
+    "Make.com,RAG,Google Sheets,Telegram",
+  ],
+
+  [
+    "Chocolatine",
+    "design",
+    "fa-bullhorn",
+    "Campagne publicitaire",
+    "Campagnes publicitaires, storyboard et contenus sociaux.",
+    "Direction artistique,Storyboard,Vidéo IA",
+  ],
+
+  [
+    "Application de pointage",
+    "development",
+    "fa-calendar-check",
+    "Application web",
+    "Suivi de présence et analyse des données étudiantes.",
+    "Application web",
+  ],
+
+  [
+    "MenuFlash CI",
+    "development automation",
+    "fa-qrcode",
+    "Menu digital",
+    "Plateforme de menu digital par QR code pour restaurants et maquis.",
+    "Python,Docker,MongoDB,JavaScript",
+  ],
+  [
+    "Eshop",
+    "development",
+    "fa-cart-shopping",
+    "E-commerce",
+    "Catalogue e-commerce avec rôles vendeur et administrateur.",
+    "MongoDB,MVC,Apache",
+  ],
+  [
+    "CuisinePlus",
+    "development",
+    "fa-utensils",
+    "Recettes",
+    "Plateforme de recettes à l’esthétique éditoriale.",
+    "MongoDB,CRUD",
+  ],
+  [
+    "Concours anonyme",
+    "development",
+    "fa-user-secret",
+    "Examens",
+    "Système de gestion d’examens avec anonymat des copies.",
+    "MySQL,JSON",
+  ],
+  [
+    "Zero Gravity",
+    "design",
+    "fa-user-astronaut",
+    "Vidéo IA",
+    "Concept de spot publicitaire de science-fiction cinématographique.",
+    "Vidéo IA,Storyboard,Post-production",
+  ],
+];
+const grid = document.querySelector("#projects-grid");
+const labels = {
+  development: "Développement",
+  automation: "Automatisation",
+  data: "Data",
+  design: "Design",
+};
+const details = {
+  "NeuroVerse AI":
+    "Les familles répondent par WhatsApp, des agents IA synthétisent les données et les neurologues valident sur un tableau de bord.",
+  CIRC: "Audit d’une base de code et validation du build Vite de production.",
+  "ImmoScraper CI":
+    "Amélioration du scraper, de son planificateur, des accès concurrents et de la gestion des images frontend.",
+  CODIX:
+    "Connecteurs Google Sheets et Firestore, heartbeat et alertes Telegram/email.",
+  "Market AI":
+    "Base RAG sur Google Sheets et scénario Make.com testé via Telegram.",
+};
+function card([title, category, icon, label, intro, tech]) {
+  const tags = tech
+    .split(",")
+    .slice(0, 3)
+    .map((item) => `<span>${item}</span>`)
+    .join("");
+  const categories = category
+    .split(" ")
+    .map((item) => labels[item] || item)
+    .join(" · ");
+  return `<article class="project-card reveal" data-category="${category}" data-title="${title}" data-detail="${details[title] || intro}" data-tech="${tech}"><div class="project-content"><div class="project-topline"><span>${categories}</span><i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></div><h3>${title}</h3><p>${intro}</p><div class="chips">${tags}</div></div></article>`;
+}
+if (grid) grid.innerHTML = projects.map(card).join("");
+
+const menu = document.querySelector("#site-menu");
+document.querySelector(".menu-toggle")?.addEventListener("click", (event) => {
+  const button = event.currentTarget;
+  const open = button.getAttribute("aria-expanded") === "true";
+  button.setAttribute("aria-expanded", String(!open));
+  menu.classList.toggle("open", !open);
+});
+document
+  .querySelectorAll(".nav-link")
+  .forEach((link) =>
+    link.addEventListener("click", () => menu?.classList.remove("open")),
+  );
+document.querySelectorAll(".filter-button").forEach((button) =>
+  button.addEventListener("click", () => {
+    document.querySelectorAll(".filter-button").forEach((item) => {
+      item.classList.toggle("active", item === button);
+      item.setAttribute("aria-selected", String(item === button));
     });
-
-    // Animation des barres de compétences
-    const skillBars = document.querySelectorAll('.skill-bar');
-    const skillBarObserver = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                const skillBar = entry.target;
-                const percent = skillBar.parentElement.previousElementSibling.querySelector('.skill-percent').textContent;
-                skillBar.style.width = percent;
-                skillBar.style.transition = 'width 1.5s cubic-bezier(0.22, 0.61, 0.36, 1)';
-                skillBarObserver.unobserve(skillBar);
-            }
-        });
-    }, { threshold: 0.5 });
-
-    skillBars.forEach(bar => skillBarObserver.observe(bar));
-
-    // Animation des points de qualité
-    const qualityDots = document.querySelectorAll('.level-dot.filled');
-    const dotObserver = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                const dot = entry.target;
-                dot.style.animation = 'popIn 0.5s ease forwards';
-                dot.style.animationDelay = `${dot.dataset.index * 0.1}s`;
-                dotObserver.unobserve(dot);
-            }
-        });
-    }, { threshold: 0.5 });
-
-    qualityDots.forEach((dot, index) => {
-        dot.dataset.index = index;
-        dotObserver.observe(dot);
+    document.querySelectorAll(".project-card").forEach((item) => {
+      item.hidden =
+        button.dataset.filter !== "all" &&
+        !item.dataset.category.split(" ").includes(button.dataset.filter);
     });
+  }),
+);
 
-    // Animation au survol des projets
-    const projetItems = document.querySelectorAll('.projet-item');
-    projetItems.forEach(item => {
-        item.addEventListener('mouseenter', () => {
-            item.style.transform = 'translateY(-10px)';
-            item.style.boxShadow = '0 15px 30px rgba(0,0,0,0.2)';
-            item.style.transition = 'transform 0.3s ease, box-shadow 0.3s ease';
-        });
+const orbit = {
+  angle: 0,
+  items: [],
+  paused: false,
+  hoverPaused: false,
+  resumeTimer: null,
+  touchX: 0,
+};
+const orbitGrid = document.querySelector("#projects-grid");
+const orbitToggle = document.querySelector("#orbit-toggle");
+const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-        item.addEventListener('mouseleave', () => {
-            item.style.transform = '';
-            item.style.boxShadow = '';
-        });
-    });
+function updateOrbit() {
+  if (!orbitGrid || !orbit.items.length) return;
+  const count = orbit.items.length;
+  const compact = window.innerWidth <= 560;
+  const tablet = window.innerWidth <= 850;
+  const radiusX = compact
+    ? Math.min(155, window.innerWidth * 0.39)
+    : tablet
+      ? 245
+      : 390;
+  const radiusY = compact ? 128 : tablet ? 185 : 235;
+  const depth = compact ? 70 : 125;
+  let frontIndex = 0;
+  let frontDepth = -1;
 
-    // Effet parallaxe amélioré
-    const parallaxBg = document.createElement('div');
-    parallaxBg.className = 'parallax-bg';
-    document.body.appendChild(parallaxBg);
+  orbit.items.forEach((cardElement, index) => {
+    const theta = (index / count) * Math.PI * 2 + orbit.angle;
+    const sin = Math.sin(theta);
+    const cos = Math.cos(theta);
+    const visibility = (sin + 1) / 2;
+    const scale = 0.68 + visibility * 0.32;
+    const opacity = 0.35 + visibility * 0.65;
+    if (visibility > frontDepth) {
+      frontDepth = visibility;
+      frontIndex = index;
+    }
+    cardElement.hidden = false;
+    cardElement.style.opacity = opacity.toFixed(3);
+    cardElement.style.zIndex = String(Math.round(visibility * depth));
+    cardElement.style.filter = `blur(${((1 - visibility) * 1.2).toFixed(2)}px)`;
+    cardElement.style.transform = `translate3d(calc(-50% + ${(cos * radiusX).toFixed(1)}px), calc(-50% + ${(sin * radiusY).toFixed(1)}px), ${(sin * depth).toFixed(1)}px) scale(${scale.toFixed(3)}) rotateY(${(-cos * 7).toFixed(2)}deg)`;
+    cardElement.classList.toggle("is-orbit-active", index === frontIndex);
+  });
+}
 
-    window.addEventListener('scroll', () => {
-        const scrollY = window.scrollY;
-        parallaxBg.style.transform = `translateY(${scrollY * 0.5}px)`;
-        
-        // Animation des sections au scroll
-        document.querySelectorAll('section').forEach((section, index) => {
-            const rect = section.getBoundingClientRect();
-            if (rect.top < window.innerHeight * 0.75) {
-                section.style.transition = `opacity 0.5s ease ${index * 0.1}s, transform 0.5s ease ${index * 0.1}s`;
-                section.style.opacity = '1';
-                section.style.transform = 'translateY(0)';
-            }
-        });
-    });
+function setOrbitFilter(filter) {
+  document.querySelectorAll(".project-card").forEach((item) => {
+    item.hidden =
+      filter !== "all" && !item.dataset.category.split(" ").includes(filter);
+  });
+}
 
-    // Animation au clic sur l'image de profil
-    document.querySelectorAll('.imgo img').forEach(img => {
-        img.addEventListener('click', function() {
-            this.style.transform = 'scale(0.95)';
-            setTimeout(() => {
-                this.style.transform = 'scale(1)';
-            }, 300);
-        });
-    });
+function moveOrbit(direction) {
+  if (!orbit.items.length) return;
+  orbit.angle += direction * ((Math.PI * 2) / orbit.items.length);
+  updateOrbit();
+}
 
-    // Smooth scroll pour les liens de navigation
-    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-        anchor.addEventListener('click', function(e) {
-            e.preventDefault();
-            const target = document.querySelector(this.getAttribute('href'));
-            if (target) {
-                window.scrollTo({
-                    top: target.offsetTop - 80,
-                    behavior: 'smooth'
-                });
-            }
-        });
-    });
+document
+  .querySelector("#orbit-previous")
+  ?.addEventListener("click", () => moveOrbit(-1));
+document
+  .querySelector("#orbit-next")
+  ?.addEventListener("click", () => moveOrbit(1));
+orbitToggle?.addEventListener("click", () => {
+  orbit.paused = !orbit.paused;
+  orbitToggle.setAttribute("aria-pressed", String(orbit.paused));
+  orbitToggle.innerHTML = `<i class="fas fa-${orbit.paused ? "play" : "pause"}" aria-hidden="true"></i><span>${orbit.paused ? "Reprendre" : "Pause"}</span>`;
+});
+orbitGrid?.addEventListener("mouseenter", () => {
+  orbit.hoverPaused = true;
+  clearTimeout(orbit.resumeTimer);
+});
+orbitGrid?.addEventListener("mouseleave", () => {
+  clearTimeout(orbit.resumeTimer);
+  orbit.resumeTimer = setTimeout(() => {
+    orbit.hoverPaused = false;
+  }, 1800);
+});
+orbitGrid?.addEventListener(
+  "touchstart",
+  (event) => {
+    orbit.touchX = event.touches[0]?.clientX || 0;
+    orbit.hoverPaused = true;
+    clearTimeout(orbit.resumeTimer);
+  },
+  { passive: true },
+);
+orbitGrid?.addEventListener(
+  "touchend",
+  (event) => {
+    const endX = event.changedTouches[0]?.clientX || orbit.touchX;
+    if (Math.abs(endX - orbit.touchX) > 35)
+      moveOrbit(endX < orbit.touchX ? 1 : -1);
+    clearTimeout(orbit.resumeTimer);
+    orbit.resumeTimer = setTimeout(() => {
+      orbit.hoverPaused = false;
+    }, 1800);
+  },
+  { passive: true },
+);
+window.addEventListener("keydown", (event) => {
+  if (event.key === "ArrowLeft") moveOrbit(-1);
+  if (event.key === "ArrowRight") moveOrbit(1);
+  if (
+    event.key === " " &&
+    !document.activeElement?.matches("input, textarea, button")
+  ) {
+    event.preventDefault();
+    orbitToggle?.click();
+  }
+});
+window.addEventListener("resize", updateOrbit, { passive: true });
+setOrbitFilter("all");
+
+let lastOrbitTime = performance.now();
+function orbitFrame(now) {
+  const elapsed = now - lastOrbitTime;
+  lastOrbitTime = now;
+  if (!orbit.paused && !orbit.hoverPaused && !reducedMotion.matches) {
+    orbit.angle += (elapsed / 1000) * 0.075;
+    updateOrbit();
+  }
+  requestAnimationFrame(orbitFrame);
+}
+requestAnimationFrame(orbitFrame);
+
+const modal = document.querySelector("#project-modal");
+document.addEventListener("click", (event) => {
+  const button = event.target.closest(".project-details");
+  if (!button || !modal) return;
+  const cardElement = button.closest(".project-card");
+  document.querySelector("#modal-title").textContent =
+    cardElement.dataset.title;
+  document.querySelector("#modal-detail").textContent =
+    cardElement.dataset.detail;
+  document.querySelector("#modal-tech").textContent = cardElement.dataset.tech
+    .split(",")
+    .join("  ·  ");
+  modal.showModal();
+});
+document
+  .querySelector(".modal-close")
+  ?.addEventListener("click", () => modal.close());
+modal?.addEventListener("click", (event) => {
+  if (event.target === modal) modal.close();
 });
 
-// Ajout d'animations CSS dynamiques
-const style = document.createElement('style');
-style.textContent = `
-    @keyframes popIn {
-        0% { transform: scale(0); opacity: 0; }
-        80% { transform: scale(1.1); }
-        100% { transform: scale(1); opacity: 1; }
-    }
-    
-    @keyframes float {
-        0%, 100% { transform: translateY(0); }
-        50% { transform: translateY(-10px); }
-    }
-    
-    .projet-item:hover .projet-image img {
-        transform: scale(1.05);
-        transition: transform 0.5s ease;
-    }
-    
-    .social-icons a:hover {
-        animation: float 0.8s ease infinite;
-    }
-    
-    .parallax-bg {
-        position: fixed;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
-        background: linear-gradient(135deg, rgba(255,255,255,0.05) 0%, rgba(0,0,0,0.05) 100%);
-        z-index: -1;
-        will-change: transform;
-    }
-`;
-document.head.appendChild(style);
+const themeButton = document.querySelector(".theme-toggle");
+themeButton?.addEventListener("click", () => {
+  const light = document.body.classList.toggle("light-theme");
+  localStorage.setItem("portfolio-theme", light ? "light" : "dark");
+  themeButton.innerHTML = `<i class="fas fa-${light ? "moon" : "sun"}"></i>`;
+});
+const observer = new IntersectionObserver(
+  (entries) =>
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("is-visible");
+        observer.unobserve(entry.target);
+      }
+    }),
+  { threshold: 0.12 },
+);
+document.querySelectorAll(".reveal").forEach((item) => observer.observe(item));
+const navObserver = new IntersectionObserver(
+  (entries) =>
+    entries.forEach((entry) => {
+      if (entry.isIntersecting)
+        document
+          .querySelectorAll(".nav-link")
+          .forEach((link) =>
+            link.classList.toggle(
+              "active",
+              link.getAttribute("href") === `#${entry.target.id}`,
+            ),
+          );
+    }),
+  { rootMargin: "-35% 0px -55% 0px" },
+);
+document
+  .querySelectorAll("header[id], section[id]")
+  .forEach((section) => navObserver.observe(section));
+window.addEventListener(
+  "scroll",
+  () => {
+    const max = document.documentElement.scrollHeight - innerHeight;
+    document.querySelector(".scroll-progress").style.transform =
+      `scaleX(${max ? scrollY / max : 0})`;
+  },
+  { passive: true },
+);
+document.querySelector("#current-year").textContent = new Date().getFullYear();
+document.querySelector(".contact-form")?.addEventListener("submit", (event) => {
+  if (!event.currentTarget.checkValidity()) {
+    event.preventDefault();
+    document.querySelector(".form-status").textContent =
+      "Veuillez vérifier les champs obligatoires.";
+  }
+});

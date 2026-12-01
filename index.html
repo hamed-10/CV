@@ -1,130 +1,407 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fr">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Mon Portfolio</title>
-<link rel="stylesheet" href="cv.css">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-<style>
-.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
-.sous-titre-projets{text-align:center;margin:40px 0 8px}
-.intro-projets{text-align:center;max-width:720px;margin:0 auto 24px;opacity:.8}
-.impact{margin-top:10px;padding:8px 12px;border-left:3px solid currentColor;font-size:.9rem;text-align:left}
-.points{margin:10px 0 0;padding-left:18px;font-size:.9rem;line-height:1.5;text-align:left}
-.points li{margin-bottom:3px}
-.tags span{font-size:.75rem;padding:3px 10px;border-radius:999px;border:1px solid currentColor;opacity:.8}
-</style>
-</head>
-<body>
-<div class="entete"><header><h2>Mon Portfolio</h2></header></div>
-
-<nav>
-<div class="important"><div class="menu-droit">
-<a href="#competences" class="nav-link">Compétences</a>
-<a href="#qualites" class="nav-link">Qualités</a>
-<a href="#projets" class="nav-link">Projets</a>
-<a href="#contact" class="nav-link">Contact</a>
-</div></div>
-</nav>
-
-<div class="contenue"><main><div class="sec1">
-<div class="profil-container">
-<section class="profil-text animate-slide-left">
-<h2>Mon profil</h2>
-<p>Titulaire d'une Licence en Mathématiques et Informatique et actuellement étudiant en Master 2 Système d'Information et Génie Logiciel à l'ESATIC, je m'appuie sur un solide bagage analytique pour concevoir des solutions numériques performantes. Développeur freelance en parallèle de mes études, je conjugue la rigueur du génie logiciel avec une véritable passion pour le design. Cette double sensibilité technique et visuelle me permet de créer des architectures logicielles robustes tout en veillant à l'expérience utilisateur et à l'esthétique des interfaces. Orienté vers l'innovation et doté d'un sens naturel du leadership, je suis motivé par les défis complexes qui demandent créativité, précision et vision stratégique.</p>
-</section>
-<div class="img animate-slide-right"><img src="profil.jpg" alt="Photo de profil"></div>
-</div>
-
-<div class="saut"><section></section></div>
-
-<div class="sec2" id="qualites">
-<h2 class="animate-fade-in">Mes Qualités</h2>
-<section class="qualites-grid animate-fade-in"><ul>
-<li class="quality-creatif"><div class="quality-container"><i class="fas fa-lightbulb"></i><span class="quality-name">Créatif</span></div><div class="quality-level"><div class="level-dot filled"></div><div class="level-dot filled"></div><div class="level-dot filled"></div><div class="level-dot filled"></div><div class="level-dot filled"></div><div class="level-dot"></div></div></li>
-<li class="quality-organise"><div class="quality-container"><i class="fas fa-tasks"></i><span class="quality-name">Organisé</span></div><div class="quality-level"><div class="level-dot filled"></div><div class="level-dot filled"></div><div class="level-dot filled"></div><div class="level-dot filled"></div><div class="level-dot filled"></div><div class="level-dot filled"></div></div></li>
-<li class="quality-autonome"><div class="quality-container"><i class="fas fa-user"></i><span class="quality-name">Autonome</span></div><div class="quality-level"><div class="level-dot filled"></div><div class="level-dot filled"></div><div class="level-dot filled"></div><div class="level-dot filled"></div><div class="level-dot"></div><div class="level-dot"></div></div></li>
-<li class="quality-curieux"><div class="quality-container"><i class="fas fa-search"></i><span class="quality-name">Curieux</span></div><div class="quality-level"><div class="level-dot filled"></div><div class="level-dot filled"></div><div class="level-dot filled"></div><div class="level-dot filled"></div><div class="level-dot filled"></div><div class="level-dot"></div></div></li>
-<li class="quality-perseverant"><div class="quality-container"><i class="fas fa-rocket"></i><span class="quality-name">Persévérant</span></div><div class="quality-level"><div class="level-dot filled"></div><div class="level-dot filled"></div><div class="level-dot filled"></div><div class="level-dot filled"></div><div class="level-dot filled"></div><div class="level-dot filled"></div></div></li>
-<li class="quality-rigoureux"><div class="quality-container"><i class="fas fa-ruler-combined"></i><span class="quality-name">Rigoureux</span></div><div class="quality-level"><div class="level-dot filled"></div><div class="level-dot filled"></div><div class="level-dot filled"></div><div class="level-dot filled"></div><div class="level-dot filled"></div><div class="level-dot"></div></div></li>
-</ul></section>
-</div>
-
-<div class="saut"><section></section></div>
-<div class="imgo"><img src="premium.avif" alt=""></div>
-<div class="saut"><section></section></div>
-
-<div class="sec3" id="competences">
-<h2 class="animate-fade-in">Mes Compétences</h2>
-<section class="competences-grid animate-fade-in"><ul>
-<li class="skill-html"><div class="skill-container"><span class="skill-name"><i class="fab fa-html5"></i> HTML</span><span class="skill-percent">90%</span></div><div class="skill-bar-container"><div class="skill-bar"></div></div></li>
-<li class="skill-css"><div class="skill-container"><span class="skill-name"><i class="fab fa-css3-alt"></i> CSS</span><span class="skill-percent">85%</span></div><div class="skill-bar-container"><div class="skill-bar"></div></div></li>
-<li class="skill-js"><div class="skill-container"><span class="skill-name"><i class="fab fa-js"></i> JavaScript</span><span class="skill-percent">75%</span></div><div class="skill-bar-container"><div class="skill-bar"></div></div></li>
-<li class="skill-python"><div class="skill-container"><span class="skill-name"><i class="fab fa-python"></i> Python</span><span class="skill-percent">80%</span></div><div class="skill-bar-container"><div class="skill-bar"></div></div></li>
-<li class="skill-cpp"><div class="skill-container"><span class="skill-name"><i class="fas fa-code"></i> C++</span><span class="skill-percent">70%</span></div><div class="skill-bar-container"><div class="skill-bar"></div></div></li>
-<li class="skill-php"><div class="skill-container"><span class="skill-name"><i class="fab fa-php"></i> PHP</span><span class="skill-percent">65%</span></div><div class="skill-bar-container"><div class="skill-bar"></div></div></li>
-<li class="skill-design"><div class="skill-container"><span class="skill-name"><i class="fas fa-paint-brush"></i> Design graphique</span><span class="skill-percent">85%</span></div><div class="skill-bar-container"><div class="skill-bar"></div></div></li>
-<li class="skill-photoshop"><div class="skill-container"><span class="skill-name"><i class="fab fa-adobe"></i> Photoshop</span><span class="skill-percent">90%</span></div><div class="skill-bar-container"><div class="skill-bar"></div></div></li>
-<li class="skill-illustrator"><div class="skill-container"><span class="skill-name"><i class="fas fa-vector-square"></i> Illustrator</span><span class="skill-percent">80%</span></div><div class="skill-bar-container"><div class="skill-bar"></div></div></li>
-</ul></section>
-</div>
-
-<div class="saut"><section></section></div>
-<h2 id="projets">Mes Projets</h2>
-
-<div class="sec4 projets-impact"><h3 class="sous-titre-projets" id="projets-impact"><i class="fas fa-hand-holding-heart"></i> Projets à fort impact social</h3><p class="intro-projets">Des solutions pensées pour répondre à de vrais besoins : santé, mobilité, sécurité et protection de l'environnement en Côte d'Ivoire et en Afrique.</p><section class="projets-grid">
-<div class="projet-item"><div class="projet-image"><img src="projets/neuroverse.jpg" alt="NeuroVerse AI" loading="lazy"></div><div class="projet-content"><i class="fas fa-brain"></i><h3>NeuroVerse AI</h3><p>Plateforme de suivi neuropédiatrique adaptée au contexte africain : les familles répondent par WhatsApp, des agents IA synthétisent les données, et les neurologues valident sur un tableau de bord.</p><p class="impact"><i class="fas fa-hand-holding-heart"></i> <strong>Impact :</strong> Vise à rapprocher le suivi neurologique des enfants de leurs familles grâce à WhatsApp, avec un médecin qui valide chaque réponse.</p><ul class="points"><li>Rôle : développeur backend dans une équipe de trois (agents IA et dashboard React développés par les coéquipiers)</li><li>Passerelle compatible OpenAI relayant vers Mistral AI, base PostgreSQL, authentification JWT</li><li>Validation médicale obligatoire avant toute réponse aux familles</li><li>Cahier des charges pour un sprint de trois semaines, avec pilote envisagé au CHR d'Adzopé et au CHU de Treichville</li></ul><div class="tags"><span>Node.js</span><span>PostgreSQL</span><span>Prisma</span><span>OpenClaw</span><span>Mistral AI</span></div></div></div>
-<div class="projet-item reverse"><div class="projet-image"><img src="projets/pharmacie-bot.jpg" alt="Bot WhatsApp pharmacies de garde" loading="lazy"></div><div class="projet-content"><i class="fas fa-pills"></i><h3>Bot WhatsApp pharmacies de garde</h3><p>Bot WhatsApp qui indique les pharmacies de garde, alimenté par un scraper.</p><p class="impact"><i class="fas fa-hand-holding-heart"></i> <strong>Impact :</strong> Aide à trouver rapidement une pharmacie ouverte, y compris la nuit et en urgence.</p><ul class="points"><li>Schéma Supabase, workflow de scraping, workflow du bot et README</li><li>Données issues de pharmacies-de-garde.ci</li><li>Stratégie de cache hebdomadaire pour limiter les requêtes</li></ul><div class="tags"><span>n8n</span><span>Supabase</span><span>Meta Cloud API</span><span>WhatsApp</span></div></div></div>
-<div class="projet-item"><div class="projet-image"><img src="projets/healthid.jpg" alt="HealthID Africa" loading="lazy"></div><div class="projet-content"><i class="fas fa-heartbeat"></i><h3>HealthID Africa</h3><p>Projet de hackathon : concept d'identité de santé numérique pour l'Afrique.</p><p class="impact"><i class="fas fa-hand-holding-heart"></i> <strong>Impact :</strong> Vise à faciliter l'accès à l'identité et au dossier de santé des patients.</p><ul class="points"><li>Backend web et application mobile en Python</li></ul><div class="tags"><span>PHP</span><span>MySQL</span><span>Flet</span></div></div></div>
-<div class="projet-item reverse"><div class="projet-image"><img src="projets/wango.jpg" alt="WanGO" loading="lazy"></div><div class="projet-content"><i class="fas fa-gem"></i><h3>WanGO</h3><p>Projet de gestion de projet contre l'orpaillage clandestin en Côte d'Ivoire.</p><p class="impact"><i class="fas fa-hand-holding-heart"></i> <strong>Impact :</strong> Vise à lutter contre l'orpaillage clandestin et ses effets sur l'environnement et les communautés.</p><ul class="points"><li>Cartographie des parties prenantes par degré d'influence</li><li>Objectifs, plan d'action, périmètre et WBS jusqu'aux work packages</li><li>Offre technique et financière chiffrée en FCFA, et cahier des charges</li></ul><div class="tags"><span>Gestion de projet</span><span>WBS</span><span>Word</span></div></div></div>
-<div class="projet-item"><div class="projet-image"><img src="projets/circ.jpg" alt="CIRC" loading="lazy"></div><div class="projet-content"><i class="fas fa-traffic-light"></i><h3>CIRC</h3><p>Application web progressive de supervision du trafic routier à Abidjan.</p><p class="impact"><i class="fas fa-hand-holding-heart"></i> <strong>Impact :</strong> Vise à améliorer la supervision et la fluidité du trafic à Abidjan.</p><ul class="points"><li>Audit complet d'une base de code d'environ 77 Mo</li><li>Correction d'environ 35 fichiers</li><li>Résultat : zéro erreur TypeScript, zéro erreur ESLint, build Vite de production validé</li></ul><div class="tags"><span>React</span><span>TypeScript</span><span>PWA</span><span>Vite</span></div></div></div>
-<div class="projet-item reverse"><div class="projet-image"><img src="projets/gareconnect.jpg" alt="GareConnect" loading="lazy"></div><div class="projet-content"><i class="fas fa-bus"></i><h3>GareConnect</h3><p>Plateforme de réservation de billets de transport interurbain qui anticipe la congestion des gares grâce à l'IA.</p><p class="impact"><i class="fas fa-hand-holding-heart"></i> <strong>Impact :</strong> Vise à réduire l'attente et la congestion dans les gares interurbaines.</p><ul class="points"><li>Modèle économique B2B2C structuré avec un canvas dédié</li><li>Récit de prédiction de congestion appuyé sur l'API Gemini</li><li>Pitch deck et business plan complets présentés au jury de M1</li></ul><div class="tags"><span>Angular</span><span>Spring Boot</span><span>Gemini API</span><span>Supabase</span></div></div></div>
-</section></div>
-
-<div class="sec4"><h3 class="sous-titre-projets" id="projets-autres"><i class="fas fa-layer-group"></i> Autres projets</h3><p class="intro-projets">Applications web, agents IA et automatisations, créations graphiques et campagnes publicitaires.</p><section class="projets-grid">
-<div class="projet-item"><div class="projet-image"><img src="inf3.jpg" alt="Application de pointage" loading="lazy"></div><div class="projet-content"><i class="fas fa-laptop-code"></i><h3>Application de pointage</h3><p>Application de pointage pour les étudiants : suivi de présence et analyse des données.</p></div></div>
-<div class="projet-item reverse"><div class="projet-image"><img src="Capture.png" alt="Site web archives" loading="lazy"></div><div class="projet-content"><i class="fas fa-landmark"></i><h3>Site web archives</h3><p>Site présentant une collection d'archives, pour naviguer facilement dans les documents.</p></div></div>
-<div class="projet-item"><div class="projet-image"><img src="inf5.jpg" alt="Affiche boutique" loading="lazy"></div><div class="projet-content"><i class="fas fa-paint-brush"></i><h3>Affiche boutique</h3><p>Affiche promotionnelle pour une boutique, au design accrocheur et informatif.</p><div class="tags"><span>Photoshop</span></div></div></div>
-<div class="projet-item reverse"><div class="projet-image"><img src="projets/immoscraper.jpg" alt="ImmoScraper CI" loading="lazy"></div><div class="projet-content"><i class="fas fa-building"></i><h3>ImmoScraper CI</h3><p>Collecte automatisée des annonces immobilières du marché ivoirien, avec interface de consultation.</p><ul class="points"><li>Correction de bugs côté API FastAPI et base MongoDB</li><li>Amélioration du scraper et de son planificateur</li><li>Sécurisation des accès concurrents (thread safety) et gestion des images côté frontend</li></ul><div class="tags"><span>FastAPI</span><span>MongoDB</span><span>React</span><span>Scraping</span></div></div></div>
-<div class="projet-item"><div class="projet-image"><img src="projets/menuflash.jpg" alt="MenuFlash CI" loading="lazy"></div><div class="projet-content"><i class="fas fa-qrcode"></i><h3>MenuFlash CI</h3><p>Plateforme de menu digital par QR code pour les restaurants et maquis de Côte d'Ivoire.</p><ul class="points"><li>Cahier des charges détaillé, pensé pour être réalisable par un développeur junior</li><li>Stack retenue : backend Python conteneurisé, frontend HTML/CSS/JS, base NoSQL</li></ul><div class="tags"><span>Python</span><span>Docker</span><span>MongoDB</span><span>JavaScript</span></div></div></div>
-<div class="projet-item reverse"><div class="projet-image"><img src="projets/universitas.jpg" alt="Universitas" loading="lazy"></div><div class="projet-content"><i class="fas fa-graduation-cap"></i><h3>Universitas</h3><p>Plateforme universitaire avec traitement de données volumineuses et modules de paiement.</p><ul class="points"><li>Compatibilité Spark et Java 17, corrections des routes HTTP et des chemins CSV</li><li>Modernisation du CSS et correction du JavaScript du frontend</li><li>Travail en équipe sur des modules Scala</li></ul><div class="tags"><span>Scala</span><span>Akka HTTP</span><span>PostgreSQL</span><span>Apache Spark</span></div></div></div>
-<div class="projet-item"><div class="projet-image"><img src="projets/eshop.jpg" alt="Eshop" loading="lazy"></div><div class="projet-content"><i class="fas fa-shopping-cart"></i><h3>Eshop</h3><p>Catalogue e-commerce avec rôles vendeur et administrateur, construit sur une architecture MVC avec routeur sur mesure.</p><ul class="points"><li>Audit de bugs : chemins, champs de base de données, gestion d'erreurs MongoDB, sessions</li><li>Création des vues manquantes (articles, profil, administration, statistiques)</li><li>Refonte graphique « étiquette et tampon » : papier kraft, encre noire, accent rouge tampon</li></ul><div class="tags"><span>PHP</span><span>MongoDB</span><span>MVC</span><span>Apache</span></div></div></div>
-<div class="projet-item reverse"><div class="projet-image"><img src="projets/cuisineplus.jpg" alt="CuisinePlus" loading="lazy"></div><div class="projet-content"><i class="fas fa-utensils"></i><h3>CuisinePlus</h3><p>Plateforme de recettes à l'esthétique éditoriale.</p><ul class="points"><li>Refonte complète de l'interface</li><li>Correction du routage et branchement du CRUD complet</li></ul><div class="tags"><span>PHP</span><span>MongoDB</span></div></div></div>
-<div class="projet-item"><div class="projet-image"><img src="projets/concours.jpg" alt="Concours anonyme" loading="lazy"></div><div class="projet-content"><i class="fas fa-user-secret"></i><h3>Concours anonyme</h3><p>Système de gestion d'examens avec anonymat des copies.</p><ul class="points"><li>Correction de la connexion à la base et des requêtes sur colonnes JSON</li></ul><div class="tags"><span>PHP</span><span>MySQL</span></div></div></div>
-<div class="projet-item reverse"><div class="projet-image"><img src="projets/codix.jpg" alt="CODIX, agent IA autonome" loading="lazy"></div><div class="projet-content"><i class="fas fa-robot"></i><h3>CODIX, agent IA autonome</h3><p>Agent IA doté d'une identité structurée, connecté à une mémoire externe et supervisé en continu.</p><ul class="points"><li>Basé sur OpenClaw et Mistral, exécuté en service systemd</li><li>Connecteurs Google Sheets et Firestore, surveillance par heartbeat</li><li>Scénario Make.com de supervision avec alertes Telegram et email, et déclencheur n8n double (Telegram et webhook)</li></ul><div class="tags"><span>OpenClaw</span><span>Mistral AI</span><span>Make.com</span><span>n8n</span></div></div></div>
-<div class="projet-item"><div class="projet-image"><img src="projets/marketai.jpg" alt="Market AI" loading="lazy"></div><div class="projet-content"><i class="fas fa-chart-line"></i><h3>Market AI</h3><p>Directeur marketing digital virtuel, réalisé dans le cadre d'une formation sur les agents IA.</p><ul class="points"><li>Base de connaissances RAG sur Google Sheets (28 blocs indexés)</li><li>Scénario Make.com de 7 modules testé de bout en bout via Telegram</li></ul><div class="tags"><span>Make.com</span><span>RAG</span><span>Google Sheets</span><span>Telegram</span></div></div></div>
-<div class="projet-item reverse"><div class="projet-image"><img src="projets/reclamations.jpg" alt="Gestion des réclamations clients" loading="lazy"></div><div class="projet-content"><i class="fas fa-envelope-open-text"></i><h3>Gestion des réclamations clients</h3><p>Automatisation du traitement des réclamations clients par IA.</p><ul class="points"><li>Réception par webhook, classification et priorité attribuées par Mistral AI</li><li>Routage vers une réponse automatique au client ou une alerte email à l'administrateur</li></ul><div class="tags"><span>Make.com</span><span>Mistral AI</span><span>Webhook</span></div></div></div>
-<div class="projet-item"><div class="projet-image"><img src="projets/precieuse-silhouette.jpg" alt="Précieuse Silhouette" loading="lazy"></div><div class="projet-content"><i class="fas fa-palette"></i><h3>Précieuse Silhouette</h3><p>Identité visuelle d'une boutique de mode mixte et accessoires.</p><ul class="points"><li>Critique du logo et palette blanc, rose poudré, vert émeraude</li><li>Enseigne acrylique rétroéclairée à halo LED, visualisée en rendu photoréaliste par prompts IA</li></ul><div class="tags"><span>Branding</span><span>Logo</span><span>Prompts IA</span></div></div></div>
-<div class="projet-item reverse"><div class="projet-image"><img src="projets/chocolatine.jpg" alt="Chocolatine" loading="lazy"></div><div class="projet-content"><i class="fas fa-bullhorn"></i><h3>Chocolatine</h3><p>Campagnes publicitaires pour une pâte à tartiner chocolat-noisette destinée au marché ivoirien.</p><ul class="points"><li>Spot vidéo de 8 scènes, développé scène par scène jusqu'au packshot final</li><li>Storyboard en grille plan par plan</li><li>Campagnes Instagram et TikTok pour la rentrée et l'été</li></ul><div class="tags"><span>Direction artistique</span><span>Storyboard</span><span>Vidéo IA</span><span>Social media</span></div></div></div>
-<div class="projet-item"><div class="projet-image"><img src="projets/digitalia.jpg" alt="Digitalia" loading="lazy"></div><div class="projet-content"><i class="fas fa-desktop"></i><h3>Digitalia</h3><p>Affiches promotionnelles pour une agence de marketing digital et de développement logiciel.</p><ul class="points"><li>Plusieurs directions explorées : capsules de verre, clavier mécanique, robot mascotte avec panneaux holographiques</li><li>Mise en valeur des cinq services : développement, publicité, community management, accompagnement digital, automatisation</li></ul><div class="tags"><span>Affiche</span><span>Typographie</span><span>Identité visuelle</span></div></div></div>
-<div class="projet-item reverse"><div class="projet-image"><img src="projets/zero-gravity.jpg" alt="Zero Gravity" loading="lazy"></div><div class="projet-content"><i class="fas fa-user-astronaut"></i><h3>Zero Gravity</h3><p>Concept de spot publicitaire de science-fiction cinématographique, situé en 2055.</p><ul class="points"><li>Trois astronautes et une station spatiale, avec mécanique de visière validée</li><li>Montage resserré avec voix off de 32 secondes</li><li>Textes et interfaces holographiques réservés à la post-production</li></ul><div class="tags"><span>Vidéo IA</span><span>Storyboard</span><span>Post-production</span></div></div></div>
-<div class="projet-item"><div class="projet-image"><img src="projets/affiches.jpg" alt="Affiches événementielles" loading="lazy"></div><div class="projet-content"><i class="fas fa-image"></i><h3>Affiches événementielles</h3><p>Affiches de sensibilisation et de commémoration.</p><ul class="points"><li>Fête de l'Indépendance de la Côte d'Ivoire : noir et blanc cinématographique, drapeau seul élément en couleur</li><li>Octobre Rose : message de sensibilisation sur le cancer du sein</li></ul><div class="tags"><span>Affiche</span><span>Direction artistique</span></div></div></div>
-</section></div>
-
-</div></main></div>
-
-<div class="saut"><section></section></div>
-
-<form id="contact" method="post" action="https://formspree.io/f/mzzrgyvb">
-<h2>Contactez-moi</h2>
-<p>Si vous avez des questions ou souhaitez discuter d'une opportunité, n'hésitez pas à me contacter.</p>
-<div class="form-group"><label for="name">Nom :</label><input type="text" id="name" name="name" required></div>
-<div class="form-group"><label for="email">Email :</label><input type="email" id="email" name="email" required></div>
-<div class="form-group"><label for="message">Message :</label><textarea id="message" name="message" rows="4" required></textarea></div>
-<div class="form-group"><button type="submit">Envoyer</button></div>
-</form>
-
-<div class="download"><a class="lien" href="curiculum.pdf" download><i class="fas fa-download"></i> Télécharger CV</a></div>
-
-<footer><div class="contenu_footer">
-<p>&copy; 2026 Mon Portfolio. Tous droits réservés.</p>
-<div class="social-icons">
-<a href="https://www.linkedin.com/feed/"><i class="fab fa-linkedin"></i></a>
-<a href="https://github.com/"><i class="fab fa-github"></i></a>
-<a href="mailto:hdiomande924@gmail.com"><i class="fas fa-envelope"></i> hdiomande924@gmail.com</a>
-</div></div></footer>
-
-<script src="cv.js"></script>
-</body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Portfolio de Hamed Diomandé : développement logiciel, intelligence artificielle, automatisation, data et design."
+    />
+    <meta name="theme-color" content="#f4f7fc" />
+    <meta
+      property="og:title"
+      content="Portfolio | Développement logiciel, IA et automatisation"
+    />
+    <meta
+      property="og:description"
+      content="Découvrez les projets et compétences de Hamed Diomandé, étudiant en Master 2 SIGL à l'ESATIC."
+    />
+    <meta property="og:image" content="profil.jpg" />
+    <title>Portfolio | Développement logiciel, IA et automatisation</title>
+    <link rel="stylesheet" href="cv.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+  </head>
+  <body>
+    <div class="scroll-progress" aria-hidden="true"></div>
+    <header class="site-header" id="accueil">
+      <nav class="navbar" aria-label="Navigation principale">
+        <a class="brand" href="#accueil" aria-label="Retour à l'accueil"
+          ><span class="brand-mark">HD</span
+          ><span class="brand-name">Hamed<span>.</span></span></a
+        >
+        <button
+          class="menu-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="site-menu"
+        >
+          <span class="sr-only">Ouvrir le menu</span
+          ><i class="fas fa-bars" aria-hidden="true"></i>
+        </button>
+        <div class="site-menu" id="site-menu">
+          <a class="nav-link active" href="#accueil">Accueil</a
+          ><a class="nav-link" href="#a-propos">À propos</a
+          ><a class="nav-link" href="#competences">Compétences</a
+          ><a class="nav-link" href="#projets">Projets</a
+          ><a class="nav-link" href="#contact">Contact</a>
+          <button
+            class="theme-toggle"
+            type="button"
+            aria-label="Activer le mode clair"
+          >
+            <i class="fas fa-sun" aria-hidden="true"></i></button
+          ><a class="button button-small" href="curiculum.pdf" download
+            ><i class="fas fa-download" aria-hidden="true"></i> Mon CV</a
+          >
+        </div>
+      </nav>
+      <div class="hero shell">
+        <div class="hero-copy reveal">
+          <p class="eyebrow">
+            Intelligence artificielle <span>•</span> Développement &amp; design
+          </p>
+          <h1>Je conçois des solutions numériques <em>intelligentes.</em></h1>
+          <p class="hero-subtitle">
+            Développement logiciel <span>•</span> Intelligence artificielle
+            <span>•</span> Automatisation <span>•</span> Data
+          </p>
+          <p class="hero-text">
+            Étudiant en Master 2 Systèmes d'Information et Génie Logiciel à
+            l'ESATIC, spécialisé en ingénierie data et cloud computing. Je
+            m'intéresse au développement de solutions intelligentes, à
+            l'intégration de modèles d'IA et à l'automatisation des processus
+            métiers.
+          </p>
+          <div class="hero-actions">
+            <a class="button" href="#projets"
+              >Découvrir mes projets
+              <i class="fas fa-arrow-right" aria-hidden="true"></i></a
+            ><a class="button button-ghost" href="curiculum.pdf" download
+              >Télécharger mon CV</a
+            >
+          </div>
+          <div class="hero-meta">
+            <span
+              ><i class="fas fa-location-dot" aria-hidden="true"></i> Abidjan,
+              Côte d'Ivoire</span
+            ><span
+              ><i class="fas fa-circle-check" aria-hidden="true"></i> Disponible
+              pour collaborer</span
+            >
+          </div>
+        </div>
+        <div
+          class="hero-visual reveal reveal-delay"
+          aria-label="Portrait professionnel"
+        >
+          <div class="visual-grid" aria-hidden="true"></div>
+          <div class="visual-orbit orbit-one" aria-hidden="true"></div>
+          <div class="visual-orbit orbit-two" aria-hidden="true"></div>
+          <div class="portrait-frame">
+            <img src="profil.jpg" alt="Portrait de Hamed Diomandé" />
+          </div>
+          <div class="floating-card floating-card-top">
+            <i class="fas fa-code" aria-hidden="true"></i
+            ><span>Clean code</span>
+          </div>
+          <div class="floating-card floating-card-bottom">
+            <i class="fas fa-wand-magic-sparkles" aria-hidden="true"></i
+            ><span>Idées utiles</span>
+          </div>
+        </div>
+      </div>
+      <a class="scroll-cue" href="#a-propos"
+        ><span>Découvrir</span
+        ><i class="fas fa-arrow-down" aria-hidden="true"></i
+      ></a>
+    </header>
+    <main>
+      <section class="section shell about-section" id="a-propos">
+        <div class="section-heading reveal">
+          <p class="eyebrow">01 — À propos</p>
+          <h2>Transformer une idée en <span>expérience utile.</span></h2>
+        </div>
+        <div class="about-grid">
+          <div class="about-lead reveal">
+            <p>
+              Je suis développeur et étudiant en Master 2 Systèmes d'Information
+              et Génie Logiciel à l'ESATIC. Mon parcours associe une base
+              analytique en mathématiques et informatique à une pratique
+              concrète du développement, de la data et du cloud computing.
+            </p>
+            <p>
+              J'aime construire des produits simples à comprendre, solides à
+              maintenir et capables de répondre à de vrais besoins. Je travaille
+              aussi bien sur le backend et les données que sur l'interface,
+              l'intégration d'IA et les workflows automatisés.
+            </p>
+          </div>
+          <div class="about-facts reveal reveal-delay">
+            <div>
+              <strong>Master 2</strong
+              ><span>Systèmes d'information &amp; génie logiciel</span>
+            </div>
+            <div>
+              <strong>Data &amp; Cloud</strong
+              ><span>Ingénierie, pipelines et exploitation</span>
+            </div>
+            <div>
+              <strong>IA utile</strong
+              ><span>Agents, RAG et automatisation métier</span>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="section section-dark" id="competences">
+        <div class="shell">
+          <div class="section-heading section-heading-light reveal">
+            <p class="eyebrow">02 — Expertise</p>
+            <h2>
+              Des compétences au service de <span>projets concrets.</span>
+            </h2>
+            <p>Une stack organisée par usage, sans niveaux arbitraires.</p>
+          </div>
+          <div class="skills-grid">
+            <article class="skill-card reveal">
+              <span class="skill-icon"><i class="fab fa-java"></i></span>
+              <h3>Java &amp; backend</h3>
+              <p>
+                Des services robustes et structurés pour les applications
+                métier.
+              </p>
+              <div class="chips">
+                <span>Java</span><span>Spring Boot</span><span>Python</span
+                ><span>FastAPI</span><span>Node.js</span>
+              </div>
+            </article>
+            <article class="skill-card reveal reveal-delay">
+              <span class="skill-icon"><i class="fas fa-layer-group"></i></span>
+              <h3>Web &amp; interfaces</h3>
+              <p>
+                Des interfaces accessibles, responsive et pensées pour l'usage.
+              </p>
+              <div class="chips">
+                <span>JavaScript</span><span>HTML5</span><span>CSS3</span
+                ><span>React</span><span>Angular</span>
+              </div>
+            </article>
+            <article class="skill-card reveal">
+              <span class="skill-icon"><i class="fas fa-database"></i></span>
+              <h3>Data &amp; bases</h3>
+              <p>Collecter, structurer et exploiter la donnée pour décider.</p>
+              <div class="chips">
+                <span>PostgreSQL</span><span>MongoDB</span><span>MySQL</span
+                ><span>Supabase</span><span>Apache Spark</span
+                ><span>Scala</span>
+              </div>
+            </article>
+            <article class="skill-card reveal reveal-delay">
+              <span class="skill-icon"><i class="fas fa-robot"></i></span>
+              <h3>IA &amp; automatisation</h3>
+              <p>
+                Connecter les outils et les modèles pour réduire le travail
+                répétitif.
+              </p>
+              <div class="chips">
+                <span>n8n</span><span>Make</span><span>Mistral AI</span
+                ><span>API Gemini</span><span>OpenAI API</span
+                ><span>OpenClaw</span><span>RAG</span><span>Webhooks</span
+                ><span>Multi-agents</span>
+              </div>
+            </article>
+            <article class="skill-card reveal">
+              <span class="skill-icon"><i class="fas fa-pen-nib"></i></span>
+              <h3>Design graphique</h3>
+              <p>
+                Donner une direction claire à une marque, une campagne ou un
+                produit.
+              </p>
+              <div class="chips">
+                <span>Adobe Photoshop</span><span>Adobe Illustrator</span
+                ><span>Identité visuelle</span><span>Design graphique</span
+                ><span>Direction artistique</span
+                ><span>Conception publicitaire</span>
+              </div>
+            </article>
+            <article class="skill-card reveal reveal-delay">
+              <span class="skill-icon"><i class="fas fa-terminal"></i></span>
+              <h3>Outils &amp; environnement</h3>
+              <p>
+                Un environnement de travail reproductible et prêt à déployer.
+              </p>
+              <div class="chips">
+                <span>Git</span><span>GitHub</span><span>Docker</span
+                ><span>Linux</span><span>Vercel</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+      <section class="section shell projects-section" id="projets">
+        <div class="section-heading reveal">
+          <p class="eyebrow">03 — Sélection</p>
+          <h2>Des projets qui répondent à de <span>vrais besoins.</span></h2>
+          <p>
+            Développement, automatisation, data et design : explorez les
+            réalisations par domaine.
+          </p>
+        </div>
+        <div
+          class="project-filters reveal"
+          role="tablist"
+          aria-label="Filtrer les projets"
+        >
+          <button
+            class="filter-button active"
+            data-filter="all"
+            role="tab"
+            aria-selected="true"
+          >
+            Tous les projets</button
+          ><button
+            class="filter-button"
+            data-filter="development"
+            role="tab"
+            aria-selected="false"
+          >
+            Développement</button
+          ><button
+            class="filter-button"
+            data-filter="automation"
+            role="tab"
+            aria-selected="false"
+          >
+            Automatisation</button
+          ><button
+            class="filter-button"
+            data-filter="data"
+            role="tab"
+            aria-selected="false"
+          >
+            Data</button
+          ><button
+            class="filter-button"
+            data-filter="design"
+            role="tab"
+            aria-selected="false"
+          >
+            Design
+          </button>
+        </div>
+        <div class="projects-grid" id="projects-grid"></div>
+      </section>
+      <section class="section section-soft" id="qualites">
+        <div class="shell qualities-layout">
+          <div class="section-heading reveal">
+            <p class="eyebrow">04 — Approche</p>
+            <h2>La technique compte. <span>La manière aussi.</span></h2>
+          </div>
+          <div class="qualities-list reveal reveal-delay">
+            <span><i class="fas fa-lightbulb"></i> Créatif</span
+            ><span><i class="fas fa-list-check"></i> Organisé</span
+            ><span><i class="fas fa-user"></i> Autonome</span
+            ><span><i class="fas fa-magnifying-glass"></i> Curieux</span
+            ><span><i class="fas fa-rocket"></i> Persévérant</span
+            ><span><i class="fas fa-ruler-combined"></i> Rigoureux</span>
+          </div>
+        </div>
+      </section>
+      <section class="section shell contact-section" id="contact">
+        <div class="contact-card reveal">
+          <div class="contact-copy">
+            <p class="eyebrow">05 — Contact</p>
+            <h2>
+              Construisons quelque chose d'<span>intéressant</span> ensemble.
+            </h2>
+            <p>
+              Vous avez un projet, une opportunité de collaboration ou souhaitez
+              échanger autour de l'intelligence artificielle, du développement
+              logiciel et de l'automatisation ? N'hésitez pas à me contacter.
+            </p>
+            <div class="contact-links">
+              <a
+                href="https://www.linkedin.com/feed/"
+                target="_blank"
+                rel="noreferrer"
+                ><i class="fab fa-linkedin"></i> LinkedIn</a
+              ><a href="https://github.com/" target="_blank" rel="noreferrer"
+                ><i class="fab fa-github"></i> GitHub</a
+              ><a href="mailto:hdiomande924@gmail.com"
+                ><i class="fas fa-envelope"></i> Email</a
+              >
+            </div>
+          </div>
+          <form
+            class="contact-form"
+            method="post"
+            action="https://formspree.io/f/mzzrgyvb"
+          >
+            <div class="form-field">
+              <label for="name">Nom</label
+              ><input id="name" name="name" autocomplete="name" required />
+            </div>
+            <div class="form-field">
+              <label for="email">Adresse email</label
+              ><input
+                type="email"
+                id="email"
+                name="email"
+                autocomplete="email"
+                required
+              />
+            </div>
+            <div class="form-field">
+              <label for="subject">Objet</label
+              ><input id="subject" name="subject" required />
+            </div>
+            <div class="form-field">
+              <label for="message">Message</label
+              ><textarea
+                id="message"
+                name="message"
+                rows="5"
+                required
+              ></textarea>
+            </div>
+            <button class="button" type="submit">
+              Envoyer le message <i class="fas fa-arrow-right"></i>
+            </button>
+            <p class="form-status" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <div class="shell footer-inner">
+        <a class="brand" href="#accueil"
+          ><span class="brand-mark">HD</span
+          ><span class="brand-name">Hamed<span>.</span></span></a
+        >
+        <div class="footer-nav">
+          <a href="#a-propos">À propos</a><a href="#competences">Compétences</a
+          ><a href="#projets">Projets</a><a href="#contact">Contact</a>
+        </div>
+        <p>
+          © <span id="current-year">2026</span> Hamed Diomandé. Tous droits
+          réservés.
+        </p>
+        <a class="back-top" href="#accueil" aria-label="Retour en haut"
+          ><i class="fas fa-arrow-up"></i
+        ></a>
+      </div>
+    </footer>
+    <dialog class="project-modal" id="project-modal">
+      <button class="modal-close" type="button" aria-label="Fermer">
+        <i class="fas fa-xmark"></i>
+      </button>
+      <p class="eyebrow">Détail du projet</p>
+      <h2 id="modal-title"></h2>
+      <p id="modal-detail"></p>
+      <div class="modal-tech" id="modal-tech"></div>
+    </dialog>
+    <script src="cv.js"></script>
+  </body>
 </html>
